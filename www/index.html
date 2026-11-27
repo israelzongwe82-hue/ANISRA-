@@ -48,14 +48,8 @@ input *, textarea *, [contenteditable="true"] * {
 #firstLaunch.show{display:flex}#firstLaunch .launchbox{width:min(100%,430px)}#firstLaunch h1{font-size:30px;margin:8px 0}#firstLaunch .launchstep{background:#ffffff18;border:1px solid #ffffff35;border-radius:18px;padding:20px;text-align:left;margin-top:18px}#firstLaunch label{color:#fff}#firstLaunch .field{background:#fff;color:#222}#firstLaunch .btn{background:#fff;color:#6042bd}#firstLaunch .btn.secondary{background:#ffffff22;color:#fff;border:1px solid #ffffff55}#firstLaunch .muted{color:#eee}#firstLaunch .progress{height:5px;background:#ffffff44;border-radius:8px;margin:18px 0}#firstLaunch .progress span{display:block;height:100%;background:#fff;border-radius:8px;transition:width .2s}
 </style>
 
-<style id="anisra-native-splash-style">
-#anisraNativeSplash{position:fixed;inset:0;z-index:9999;background:#07143b;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
-#anisraNativeSplash img{width:100%;height:100%;object-fit:cover}
-#anisraNativeSplash.hide{opacity:0;pointer-events:none}
-</style>
 </head>
 <body>
-<div id="anisraNativeSplash" aria-label="ANISRA"><img src="splash.png" alt="ANISRA"></div>
 <div id="firstLaunch" aria-live="polite"><div class="launchbox"><div style="font-size:46px">✦</div><h1 style="margin-bottom:8px;font-size:23px;line-height:1.3">Application de Navigation d'Interaction au Système de Réseau Avancés</h1><div style="font-weight:900;letter-spacing:4px;font-size:23px;margin-top:10px">ANISRA</div><p id="launchSubtitle">Créons votre compte en quelques étapes.</p><div id="launchContent"></div></div></div>
 <div class="app" id="app">
   <header class="top">
@@ -566,7 +560,6 @@ $("modalClose").onclick=()=>closeModal();$("modalBack").onclick=e=>{if(e.target=
 window.addEventListener("popstate",()=>{handlingPopState=true; if(selectedMessages.size){clearSelection();}else if($("modalBack").classList.contains("show")){closeModal(true);modalHistoryOpen=false;}else if($("chatView").classList.contains("open")){ $("chatView").classList.remove("open");activeChat=null;chatHistoryOpen=false;render();}else if(currentTab!=="Discussions"){currentTab="Discussions";render()} handlingPopState=false;});
 // Soutien au bouton Retour physique dans les APK qui exposent Capacitor.
 if(window.Capacitor?.Plugins?.App?.addListener){window.Capacitor.Plugins.App.addListener("backButton",()=>{if(selectedMessages.size)clearSelection();else if($("modalBack").classList.contains("show"))closeModal();else if($("chatView").classList.contains("open")){ $("chatView").classList.remove("open");activeChat=null;chatHistoryOpen=false;render()}else if(currentTab!=="Discussions"){currentTab="Discussions";render()}else if(confirm("Quitter ANISRA ?")){window.close()}}).catch(()=>{});}
-setTimeout(()=>{const splash=document.getElementById("anisraNativeSplash");if(splash){splash.classList.add("hide");setTimeout(()=>splash.remove(),400)}},1800);
 applySettings();if(!getAnisraAuth()?.access_token){showFirstLaunch();}else{render();}
 if(getAnisraAuth()?.access_token)heartbeatPresence();setInterval(heartbeatPresence,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)heartbeatPresence()});
 let anisraPollBusy=false;
