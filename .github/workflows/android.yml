@@ -29,18 +29,22 @@ jobs:
       - name: Installer les dépendances
         run: npm install
 
-      - name: Générer le projet Android Capacitor
-        run: |
-          npx cap add android
-          npx cap sync android
+      - name: Créer le projet Android
+        run: npx cap add android
 
-      - name: Construire l'APK
+      - name: Générer le véritable logo et le splash Android
+        run: npx capacitor-assets generate --android
+
+      - name: Synchroniser les fichiers web et les plugins
+        run: npx cap sync android
+
+      - name: Construire l’APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Publier l'APK
+      - name: Publier l’APK
         uses: actions/upload-artifact@v4
         with:
           name: ANISRA-Android-APK
