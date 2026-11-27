@@ -1,4 +1,4 @@
-name: Construire ANISRA Android
+name: ANISRA Android
 
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
           java-version: '21'
 
       - name: Installer Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Installer les dépendances
         run: npm install
