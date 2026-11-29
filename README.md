@@ -1,18 +1,35 @@
-# ANISRA — application Android
+# ANISRA — paquet de corrections
 
-Le nom affiché sur Android est exactement **ANISRA**.
+Ce paquet contient l'interface ANISRA corrigée, le serveur FastAPI et le workflow Android.
 
-## Structure web à conserver
-- `www/index.html` : l'application HTML complète.
-- `www/icon.png` : logo fourni.
-- `www/splash.png` : image de démarrage fournie.
+## Contenu
+- `www/index.html` : interface de l'application.
+- `serveur/main.py` : serveur ANISRA corrigé.
+- `package.json` et `capacitor.config.json` : configuration Capacitor.
+- `assets/icon.png` et `assets/splash.png` : images fournies.
+- `.github/workflows/android.yml` : compilation Android, permissions microphone et plugin natif d'enregistrement dans Téléchargements.
 
-Le workflow copie ces deux images dans `assets/`, génère les ressources natives Android avec Capacitor Assets, puis synchronise `www/` dans l'application. Le splash natif se ferme automatiquement après environ 1,8 seconde pour laisser apparaître `www/index.html`.
+## Mise à jour du serveur Render
+1. Ouvrir le dépôt GitHub du serveur ANISRA.
+2. Remplacer son fichier `main.py` par `serveur/main.py` de cette archive (renommer en `main.py` à la racine du dépôt serveur).
+3. Vérifier que Render utilise toujours le même `DATABASE_URL` persistant et le même `ANISRA_SECRET_KEY` qu'avant.
+4. Déployer le serveur.
 
-## Construction
-1. Téléverser tous les fichiers et dossiers de ce ZIP à la racine du dépôt GitHub.
-2. Vérifier que les chemins `www/index.html`, `www/icon.png` et `www/splash.png` sont exactement ceux-ci.
-3. Ouvrir **Actions** et lancer **ANISRA Android**.
-4. Télécharger l'artefact `ANISRA-Android-APK`.
+**Important :** ne changez pas `DATABASE_URL` ni `ANISRA_SECRET_KEY` pendant cette mise à jour. Une base de données différente ou une clé différente peut invalider les sessions et faire apparaître « Compte introuvable ». Si l'utilisateur est réellement absent de la base active, le code ne peut pas recréer son compte ni restaurer les messages sans la base de données précédente.
 
-Le projet utilise les serveurs HTTPS déjà présents dans le HTML. Les notifications push quand l'application est complètement fermée demandent une configuration Firebase supplémentaire.
+## Mise à jour de l'application Android
+1. Remplacer les fichiers du dépôt Android par le contenu de cette archive en conservant exactement la structure des dossiers.
+2. Vérifier que `.github/workflows/android.yml` se trouve bien dans ce chemin.
+3. Envoyer les changements sur GitHub.
+4. Dans Actions, attendre la réussite de « ANISRA Android », puis télécharger l'artefact `ANISRA-Android-APK`.
+5. Installer le nouvel APK. Au premier enregistrement vocal, accepter l'autorisation microphone Android.
+
+## Corrections incluses
+- Les téléchargements de pièces jointes sont envoyés au gestionnaire de téléchargements Android et apparaissent dans le dossier public `Téléchargements`.
+- Les photos de statuts peuvent être enregistrées dans `Téléchargements/ANISRA` via MediaStore sur Android 10+.
+- Les statuts expirés sont filtrés à la synchronisation, à l'ouverture et périodiquement dans le cache local.
+- Les erreurs HTTP 401 indiquent plus clairement quand la session n'est plus associée à un compte de la base active.
+- Le workflow déclare les permissions microphone et enregistre le plugin Android de téléchargement.
+
+## À savoir concernant « Compte introuvable »
+Cette erreur vient du serveur lorsqu'un jeton de session désigne un identifiant utilisateur absent de la base actuellement utilisée. La correction affiche un message explicite et évite de confondre ce cas avec un destinataire introuvable. Elle ne restaure pas à elle seule un compte supprimé ou une base Render perdue. Il faut conserver la base persistante et la clé secrète existantes.

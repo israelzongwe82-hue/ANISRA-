@@ -1,8 +1,8 @@
 {
-  "name": "anisra",
+  "name": "anisra-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Application Android ANISRA",
+  "description": "Application Android ANISRA construite avec Capacitor",
   "scripts": {
     "android:sync": "cap sync android",
     "android:open": "cap open android"
@@ -10,11 +10,9 @@
   "dependencies": {
     "@capacitor/android": "7.4.3",
     "@capacitor/app": "7.0.1",
-    "@capacitor/core": "7.4.3",
-    "@capacitor/splash-screen": "7.0.1"
+    "@capacitor/core": "7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.4.3",
-    "@capacitor/assets": "^3.0.5"
+    "@capacitor/cli": "7.4.3"
   }
 }
