@@ -32,6 +32,11 @@ jobs:
       - name: Générer le projet Android Capacitor
         run: |
           npx cap add android
+          # Les images sources officielles sont dans www/, comme demandé.
+          mkdir -p assets
+          cp www/icon.png assets/icon.png
+          cp www/splash.png assets/splash.png
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Ajouter le plugin natif de téléchargement et les permissions
