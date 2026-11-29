@@ -33,3 +33,10 @@ Ce paquet contient l'interface ANISRA corrigée, le serveur FastAPI et le workfl
 
 ## À savoir concernant « Compte introuvable »
 Cette erreur vient du serveur lorsqu'un jeton de session désigne un identifiant utilisateur absent de la base actuellement utilisée. La correction affiche un message explicite et évite de confondre ce cas avec un destinataire introuvable. Elle ne restaure pas à elle seule un compte supprimé ou une base Render perdue. Il faut conserver la base persistante et la clé secrète existantes.
+
+
+## Correction des images Android
+- Les fichiers web sont bien places dans `www/icon.png`, `www/splash.png` et `www/index.html`.
+- Le workflow copie les deux images vers `assets/`, puis genere les ressources natives Android avec `@capacitor/assets`.
+- IMPORTANT : placer le CONTENU de cette archive a la racine du depot GitHub (ne pas laisser un dossier ANISRA_CORRIGE_FIX_IMAGES imbrique).
+- Le workflow Android se trouve dans `.github/workflows/android.yml`.
