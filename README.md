@@ -53,3 +53,14 @@ Cette erreur vient du serveur lorsqu'un jeton de session désigne un identifiant
 
 ## Limites de validation
 Ce paquet a été contrôlé par vérification syntaxique JavaScript et Python et par inspection du workflow. La compilation Android finale doit être exécutée dans GitHub Actions, puis testée sur les téléphones cibles : les autorisations Android et les codecs audio dépendent aussi de la version de WebView de chaque appareil. Les échanges réels entre deux comptes, les notifications en arrière-plan et la réception des messages nécessitent un test avec deux comptes connectés et le serveur Render en ligne.
+
+## Correctifs d'interface — 29 novembre 2026 (révision suivante)
+- La fermeture d'une fenêtre de confirmation ne ferme plus la discussion active : le retour d'historique du navigateur consomme maintenant uniquement l'entrée de la fenêtre modale.
+- La publication d'un statut devient immédiatement visible comme « publication en cours » sur l'appareil émetteur; la compression photo et l'envoi continuent en arrière-plan. Le statut est confirmé puis synchronisé depuis le serveur.
+- Les statuts des autres comptes sont resynchronisés automatiquement toutes les 8 secondes lorsque l'application est au premier plan, et dès le retour de l'application.
+- Les pièces jointes apparaissent immédiatement dans la discussion avec un indicateur animé à gauche pendant le transfert; l'état devient envoyé ou échec sans quitter la conversation.
+- Les boutons « Envoyer » et « Supprimer » de la préécoute vocale sont disposés verticalement à droite.
+- La recherche téléphonique accepte les formats locaux avec zéro initial, les chiffres internationaux et le format +243 pour les numéros locaux de RDC.
+- La réception des premiers messages d'un compte inconnu repose sur l'API existante : le serveur ajoute les deux comptes aux contacts lors du premier message et expose toutes les conversations entrantes; le client continue de les synchroniser automatiquement.
+
+La synchronisation des messages reste périodique (environ 4 secondes) et celle des statuts (environ 8 secondes) lorsque l'application est au premier plan. Une notification instantanée en arrière-plan nécessiterait un service push natif et sa configuration serveur; cette archive ne prétend pas ajouter ce service.

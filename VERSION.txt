@@ -1,3 +1,3 @@
-ANISRA — version source 2026-11-29
-Mise à jour du frontend, du workflow Android et des éléments de déploiement backend.
-Voir README.md pour le déploiement séparé frontend/Render et les limites de validation.
+ANISRA — version 2026-11-29, révision interface et synchronisation
+Corrections : fermeture de modales sans fermer le chat, statuts en publication asynchrone et synchronisation automatique, transfert de pièces jointes avec aperçu et progression visible, commandes vocales verticales à droite, recherche téléphone locale/internationale.
+Validation : syntaxe JavaScript et Python, YAML et intégrité ZIP. Build Android et tests réels multi-appareils à effectuer via GitHub Actions et sur appareils.
